@@ -1,0 +1,6 @@
+# Caddy gets and renews a free HTTPS certificate (Let's Encrypt) for your domain automatically.
+# APP_DOMAIN comes from .env, e.g. APP_DOMAIN=portal.example.com
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy frontend:80
+}
