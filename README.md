@@ -8,6 +8,8 @@ A self-service portal for a home internet provider. Customers manage their own s
 
 | For customers | Problem it solves |
 |---|---|
+| **Home page**: plans, live network status, how signing up works, in the classic MyTerra look | "What do you offer and can I trust you?" |
+| **English, Arabic and French** (Arabic right-to-left), switch at any time | Using the site in your own language |
 | **Overview**: data used this month, daily chart, amount due, quick actions | "How much have I used? What do I owe?" |
 | **Network status** banner + public `/status` page | "Is my internet down, or is it everyone?" |
 | **Speed test** (ping, download, upload) with history vs. plan speed | "It's slow. Prove it." |
@@ -17,7 +19,7 @@ A self-service portal for a home internet provider. Customers manage their own s
 | **Installation tracker**: booked, technician assigned, installed | "When is the technician coming?" |
 | **Extra data packs** (10 / 25 / 50 GB for the rest of the month) | "I ran out of data mid-month" |
 | **Move my installation visit** (more than 24 h ahead, up to 3 times) | "I can't be home that day" |
-| **Change plan**, **Settings** (password, dark mode, which emails to get, signed-in devices) | Self-service instead of a call; lost-phone safety |
+| **Change plan**, **Settings** (password, dark mode, which emails to get, signed-in devices, two-step sign-in) | Self-service instead of a call; lost-phone safety |
 | **Apply**: verified email + SMS codes, address, ID, install date, first-month card payment | Signing up without visiting a shop |
 
 | For staff (admin) | |
@@ -31,6 +33,14 @@ A self-service portal for a home internet provider. Customers manage their own s
 | **Outages**: open, update, resolve; customers in that city are notified by app and email |
 | **Tickets**: filter, reply, change status (customer is notified) |
 | **Audit log**: every admin change, who and when |
+| **Staff roles**: Owner sees everything; Billing staff see applications, customers, billing and reports; Support staff see customers, outages and tickets. The server checks the role on every request |
+| **Reset two-step sign-in** for someone who lost their phone and recovery codes (signs them out everywhere) |
+
+**Built-in automation** (inside the API, one runner even with several server processes):
+- Emails nobody waits for (bills, receipts, outages, ticket replies) are saved in the database first and sent in the background, retrying with growing pauses, so a restart loses nothing.
+- Once a day after `BILLING_HOUR`, this month's bills are issued and due-soon reminders sent (`AUTO_BILLING`). It is **off** on the real database on purpose until real billing is wanted.
+
+**Loading and polish:** pages show skeleton placeholders while loading, retry failed reads automatically, show an offline notice and a *Try again* button; small touches (count-up numbers, live status pulse, page cross-fade, theme switch animation, scroll-in) respect *reduce motion*.
 
 Payments are **simulated**: no money moves and only card brand + last 4 digits are ever stored. Test card `4242 4242 4242 4242` (any future date); `4000 0000 0000 0002` is always declined.
 
@@ -87,8 +97,14 @@ All settings are environment variables; see `backend/.env.example` (local) and `
 | `CORS_ORIGINS` | `http://localhost:4200` | Only needed when the site and API are on different addresses |
 | `PASSWORD_ITERATIONS` | `600000` | PBKDF2 rounds (OWASP 2023) |
 | `DB_POOL_SIZE` | `10` | Database connections kept open |
+| `SCHEDULER_ENABLED` | `true` | Background email sender and daily jobs |
+| `AUTO_BILLING` | `true` in code, `false` in `.env.example` | Issue bills automatically once a day |
+| `BILLING_HOUR` | `8` | Local hour after which the daily billing runs |
 
 ## Deploy (Docker)
+**Going online on a real server (HTTPS, daily backups, restore test): see [docs/DEPLOY.md](docs/DEPLOY.md).**
+
+To try the Docker version on your own computer:
 ```bash
 cp .env.example .env      # set POSTGRES_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD, APP_URL
 docker compose up --build
@@ -120,6 +136,7 @@ They cover every page at desktop, tablet and phone sizes and in dark mode (conte
 ## Security notes
 - Passwords: PBKDF2-SHA256, 600,000 rounds, random salt; older hashes are upgraded at the next sign-in.
 - Sessions: random 256-bit tokens, stored only as SHA-256 fingerprints, expire after 30 days, deleted on sign-out, password change or deactivation; customers can see and end their signed-in devices.
+- Two-step sign-in (optional, any account): a 6-digit code from an authenticator app (RFC 6238, a used code can't be replayed) or one of 8 one-time recovery codes, stored only as hashes. 5 wrong codes end the sign-in attempt.
 - Sign-in: 5 wrong passwords in 15 minutes locks that email for 15 minutes. At most 10 code emails per hour from one network address (protects the email quota). Password reset by emailed 6-digit code (5 tries per code, 10-minute expiry), checked before the new password is asked for. Unknown emails get a clear "no account" message (a deliberate usability choice: it shows whether an email is a customer).
 - Every query is parameterised; every customer endpoint is scoped to the signed-in user (tested for cross-account access).
 - Security headers on the API (`nosniff`, `DENY` framing, `no-store` caching) and a strict Content-Security-Policy in nginx.
@@ -130,5 +147,7 @@ Interactive docs (development only): http://127.0.0.1:8001/docs
 ## Known limitations
 - Payments, data usage and network speeds are simulated; the speed test measures to the MyTerra server.
 - No general per-IP rate limiting (sign-in and code endpoints are limited).
-- Notification emails (bills, payments, outages, ticket replies, receipts) go out in the background so nobody waits ~5 s per email; the queue is in memory, so a restart drops unsent ones. A jobs table with a worker is the upgrade path at larger scale.
+- Arabic and French texts were written by AI and need a review by native speakers before real customers see them.
+- The staff console is in English only.
+- SMS is not configured (no Twilio account), so phone codes only appear in the backend window.
 - Customers with bills or payments cannot be deleted (financial records are kept); deactivate them instead.

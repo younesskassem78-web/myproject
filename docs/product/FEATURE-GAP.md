@@ -33,7 +33,7 @@ Sources were vendor help pages and app-store listings, read on 2026-11-04. Third
 | SEO basics (robots.txt, description, private pages not indexed) | ✘ | P1 | Public pages findable, account pages hidden | ☐ build |
 | Pause / vacation hold | ✘ | P3 | Seasonal homes | ✗ for now: needs pro-rated billing rules from the business |
 | Moving home request | ✘ | P3 | | ✗ for now: a support ticket covers it |
-| Arabic / French interface | ✘ | P3 | Lebanese customers | ✗ for now: large translation job, needs real translations |
+| Arabic / French interface | ✘ | P3 | Lebanese customers | ☑ built later (customer pages; AI-written, needs native review) |
 | Pay with cash at OMT / Whish | ✘ | P3 | Customers without cards | ⛔ needs a real payment partner |
 | AI chat assistant | ✘ | P3 | | ✗: the troubleshooter + tickets already answer the common questions; no measurable gain |
 | Router / Wi-Fi management | ✘ | P3 | | ⛔ needs real router integration (TR-069) |
@@ -49,5 +49,12 @@ Sources were vendor help pages and app-store listings, read on 2026-11-04. Third
 | 6 | Revenue report by date range + CSV exports (customers, bills, payments; formula-safe) | ☑ | Admin → Reports; `/api/admin/reports/revenue`, `/api/admin/export/*.csv` | `test_reports.py` (9), unit test, browser journey |
 | 7 | Bill-due reminders (once per bill, within 3 days, not for autopay) | ☑ | Sent by Admin → Billing → "Issue this month's bills"; `invoices.reminded_at` | `test_reminders.py` (3) |
 | 8 | SEO basics: description, Open Graph, robots.txt, `noindex` on every private page | ☑ | `index.html`, `public/robots.txt`, `app.ts` | browser test |
+| 9 | Staff roles: Owner, Billing staff, Support staff, each seeing only their part of the console | ☑ | `core/permissions.ts`; `users.role`; checked on every API request | backend + browser access tests |
+| 10 | Automation: saved email queue with retries, daily billing + reminders (`AUTO_BILLING`, off on the real database) | ☑ | `app/outbox.py`, `app/scheduler.py`; tables `email_outbox`, `job_runs` | backend tests |
+| 11 | Arabic (right-to-left) and French for every customer-facing text | ☑ | `core/i18n/`; `npm run check:i18n` fails on a missing text | unit + browser language round |
+| 12 | Two-step sign-in (authenticator app, recovery codes, owner can reset) | ☑ | Settings; `/api/account/2fa*`, `/api/login/2fa`, `/api/admin/users/{id}/2fa/reset` | backend tests; browser tests still to do |
+| 13 | Public home page (plans, live status, how to apply) | ☑ | `pages/home.ts` | unit + browser test |
+| 14 | Loading system: skeletons, automatic retry for reads, offline notice, Try again | ☑ | `core/resilience.ts`, `shared/loading.ts` | unit + browser test |
+| 15 | Finishing touches: fibre light, live pulse, count-up numbers, card spotlight, page cross-fade, circular theme switch, scroll-in | ☑ | `shared/`, styles | unit + browser tests |
 
-Not built (see the decisions above): pause service, moving-home flow, Arabic/French, cash payments at OMT/Whish, AI chat, router management, sitemap (needs the final domain name).
+Not built (see the decisions above): pause service, moving-home flow, staff console in Arabic/French, real SMS, real payments, cash payments at OMT/Whish, AI chat, router management, sitemap (needs the final domain name).
