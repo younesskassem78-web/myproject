@@ -78,8 +78,9 @@ const INSTALL_STEPS: { key: InstallStatus; label: string }[] = [
       }
 
       <section class="usage-hero">
-        <p class="plan-line">{{ me()!.plan?.name }} &nbsp;/&nbsp; {{ '{n} Mbps' | t: { n: me()!.plan?.speed_mbps } }} &nbsp;/&nbsp;
-          {{ me()!.plan?.price | currency: 'USD' : 'symbol' : '1.0-2' }}{{ '/month' | t }}</p>
+        <!-- each part isolated (bdi) so right-to-left languages keep numbers next to their units -->
+        <p class="plan-line"><bdi>{{ me()!.plan?.name }}</bdi> &nbsp;/&nbsp; <bdi>{{ '{n} Mbps' | t: { n: me()!.plan?.speed_mbps } }}</bdi> &nbsp;/&nbsp;
+          <bdi>{{ me()!.plan?.price | currency: 'USD' : 'symbol' : '1.0-2' }}{{ '/month' | t }}</bdi></p>
         <h1 countUp>{{ '{used} GB of {limit} GB used' | t: { used: (usage()!.used_gb | number: '1.2-2'), limit: usage()!.limit_gb } }}</h1>
         <div class="fiber" role="progressbar" [attr.aria-label]="'Data used this month' | t"
              [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">

@@ -14,7 +14,7 @@ A self-service portal for a home internet provider. Customers manage their own s
 
 <img src="docs/screenshots/mobile-arabic.png" alt="Customer overview on a phone, in Arabic (right to left)" width="260" />
 
-Phone view in Arabic. Screenshots use the demo data; there is no public live site yet (see [docs/DEPLOY.md](docs/DEPLOY.md)).
+Phone view in Arabic. **[Watch the 70-second demo video](docs/demo/myterra-demo.mp4)**: home page, sign-in, paying a bill, a support ticket, Arabic, and the admin console. Screenshots and video use the demo data; there is no public live site yet (see [docs/DEPLOY.md](docs/DEPLOY.md)).
 
 ## What it does
 
