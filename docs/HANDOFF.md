@@ -26,18 +26,21 @@ talk in simple, plain English and keep reports short (few screenshots, results n
   Any visual redesign: show 2-4 options first, build only the chosen one.
 - Files are a mix of CRLF and LF line endings: edit without changing a file's existing endings.
 
-## Current state (all committed and pushed, last commit 770ff9e)
-- Nov 5: design-system tidy-up, loading system (retries for reads only, offline notice, skeletons, Try again),
-  one alignment system on all pages. Nov 6: ten finishing touches (fibre light, live pulse, count-up numbers,
-  plan light border, card spotlight, page cross-fade + circular theme switch, scroll-in, signal rings, button shine,
-  promise strip). Sign-in page now lazy-loaded (initial bundle 452 kB, budget 500 kB).
-- Tests last run: unit 122/122, Playwright 143/143, i18n complete, production build clean.
+## Current state (2026-12-21)
+- Nov 5-6: design-system tidy-up, loading system, ten finishing touches (see git log). Sign-in page lazy-loaded
+  (initial bundle 452 kB, budget 500 kB).
+- Dec 21: deployment guide (docs/DEPLOY.md, Caddy HTTPS add-on, daily backup + restore test), README and
+  FEATURE-GAP refresh with known limits, README screenshots (docs/screenshots), Playwright tests for the two-step
+  sign-in screens (e2e/round5-two-step.spec.ts).
+- Decision (KAN-6): MyTerra is a **portfolio demo**. Payments stay simulated; no SMS provider; staff console stays English.
+- Tests last run (Linux, Docker PostgreSQL 16): unit 122/122, Playwright 149/149, backend 216/216, i18n complete,
+  production build clean.
 - Local only: branch design/lightline-dark (rejected dark redesign, kept for reference).
-- Tools: plugin ui-ux-pro-max installed; 21st.dev MCP added (its API key was pasted in chat: user should rotate it).
 
-## Still to do
-1. Browser tests for the two-step sign-in screens (login code step, Settings setup card, admin reset).
-2. Deployment guide + setup for one cheap host (small VPS, existing docker-compose + Caddy for HTTPS), daily DB backups
-   with a restore test. Docker isn't installed here: mark what couldn't be verified. Don't deploy or spend money without asking.
-3. Update README and docs/product/FEATURE-GAP.md (roles, automation, i18n, 2FA, home page, loading, touches).
-4. Known limits: Arabic/French written by AI (need native review); staff console English only; payments simulated; SMS not configured.
+## Still to do (owner's own steps, tracked in Jira)
+1. Rotate the leaked 21st.dev API key (KAN-4).
+2. Pick a host and a domain, then follow docs/DEPLOY.md (KAN-7). Not tested yet: real domain + Let's Encrypt,
+   the nightly cron job, copying backups off the server.
+3. Real email through Brevo (KAN-8).
+4. Native-speaker review of the Arabic and French (KAN-10).
+5. A 1-2 minute demo video and the live link in the README once the site is online (KAN-11).

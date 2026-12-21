@@ -4,6 +4,18 @@ A self-service portal for a home internet provider. Customers manage their own s
 
 **Stack:** Angular 22 + Chart.js · Python 3.12 + FastAPI · PostgreSQL 16 (UUID keys) · SMTP email (Brevo) · Twilio (SMS)
 
+## Screenshots
+
+| Home page | Customer overview |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Customer overview with data use and the amount due](docs/screenshots/customer-overview.png) |
+| **Billing** | **Admin console** |
+| ![Billing page with bills and payments](docs/screenshots/billing.png) | ![Admin overview with customers, revenue and outages](docs/screenshots/admin-console.png) |
+
+<img src="docs/screenshots/mobile-arabic.png" alt="Customer overview on a phone, in Arabic (right to left)" width="260" />
+
+Phone view in Arabic. Screenshots use the demo data; there is no public live site yet (see [docs/DEPLOY.md](docs/DEPLOY.md)).
+
 ## What it does
 
 | For customers | Problem it solves |
@@ -129,7 +141,7 @@ cd frontend
 npx playwright test          # report in frontend/e2e-report
 ```
 
-They cover every page at desktop, tablet and phone sizes and in dark mode (content, console errors, sideways scrolling, WCAG 2.1 AA via axe), full journeys with every write read back from the database, and access-control / session / hostile-input checks. The audit report is in `docs/qa/AUDIT.md`.
+They cover every page at desktop, tablet and phone sizes and in dark mode (content, console errors, sideways scrolling, WCAG 2.1 AA via axe), full journeys with every write read back from the database, access-control / session / hostile-input checks, and the two-step sign-in screens (setup card, code step on sign-in, admin reset). The audit report is in `docs/qa/AUDIT.md`.
 
 `.github/workflows/ci.yml` runs all of these on every push, with a PostgreSQL service.
 

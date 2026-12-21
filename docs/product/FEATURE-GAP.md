@@ -52,7 +52,7 @@ Sources were vendor help pages and app-store listings, read on 2026-11-04. Third
 | 9 | Staff roles: Owner, Billing staff, Support staff, each seeing only their part of the console | ☑ | `core/permissions.ts`; `users.role`; checked on every API request | backend + browser access tests |
 | 10 | Automation: saved email queue with retries, daily billing + reminders (`AUTO_BILLING`, off on the real database) | ☑ | `app/outbox.py`, `app/scheduler.py`; tables `email_outbox`, `job_runs` | backend tests |
 | 11 | Arabic (right-to-left) and French for every customer-facing text | ☑ | `core/i18n/`; `npm run check:i18n` fails on a missing text | unit + browser language round |
-| 12 | Two-step sign-in (authenticator app, recovery codes, owner can reset) | ☑ | Settings; `/api/account/2fa*`, `/api/login/2fa`, `/api/admin/users/{id}/2fa/reset` | backend tests; browser tests still to do |
+| 12 | Two-step sign-in (authenticator app, recovery codes, owner can reset) | ☑ | Settings; `/api/account/2fa*`, `/api/login/2fa`, `/api/admin/users/{id}/2fa/reset` | backend tests; browser tests (`e2e/round5-two-step.spec.ts`) |
 | 13 | Public home page (plans, live status, how to apply) | ☑ | `pages/home.ts` | unit + browser test |
 | 14 | Loading system: skeletons, automatic retry for reads, offline notice, Try again | ☑ | `core/resilience.ts`, `shared/loading.ts` | unit + browser test |
 | 15 | Finishing touches: fibre light, live pulse, count-up numbers, card spotlight, page cross-fade, circular theme switch, scroll-in | ☑ | `shared/`, styles | unit + browser tests |
